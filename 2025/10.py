@@ -68,7 +68,7 @@ p_input = p.sepEndBy1(p_machine, p.string("\n"))
 
 
 def search(goal, schematics, _):
-    start = list(False for _ in goal)
+    start = [False for _ in goal]
     q = []
     heapq.heappush(q, (0, start))
     visited = set()
