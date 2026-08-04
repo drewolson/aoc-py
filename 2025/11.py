@@ -1,7 +1,7 @@
-from functools import cache
-import parsec as p
 import sys
+from functools import cache
 
+import parsec as p
 
 p_name = p.regex(r"[a-z]+")
 

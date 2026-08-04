@@ -1,7 +1,8 @@
-from unionfind import UnionFind
 import itertools
 import math
 import sys
+
+from unionfind import UnionFind
 
 N = 1000
 points = []

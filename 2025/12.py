@@ -1,5 +1,6 @@
-import parsec as p
 import sys
+
+import parsec as p
 
 
 @p.generate

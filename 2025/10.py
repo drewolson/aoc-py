@@ -1,6 +1,7 @@
 import heapq
-import parsec as p
 import sys
+
+import parsec as p
 import z3
 
 
