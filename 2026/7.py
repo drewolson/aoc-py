@@ -5,16 +5,16 @@ import z3
 
 solver = z3.Solver()
 
-consts = {}
+reals = {}
 
 
-def get_or_const(key):
-    if key in consts:
-        return consts[key]
+def get_real(key):
+    if key in reals:
+        return reals[key]
     else:
-        p = z3.Real(key)
-        consts[key] = p
-        return p
+        r = z3.Real(key)
+        reals[key] = r
+        return r
 
 
 for line in sys.stdin:
@@ -26,8 +26,8 @@ for line in sys.stdin:
         x = int(match.group(2))
         y = int(match.group(3))
 
-        a_x = get_or_const(f"{a}_x")
-        a_y = get_or_const(f"{a}_y")
+        a_x = get_real(f"{a}_x")
+        a_y = get_real(f"{a}_y")
 
         solver.add(a_x == x)
         solver.add(a_y == y)
@@ -41,10 +41,10 @@ for line in sys.stdin:
         y = int(match.group(3))
         b = match.group(4)
 
-        a_x = get_or_const(f"{a}_x")
-        a_y = get_or_const(f"{a}_y")
-        b_x = get_or_const(f"{b}_x")
-        b_y = get_or_const(f"{b}_y")
+        a_x = get_real(f"{a}_x")
+        a_y = get_real(f"{a}_y")
+        b_x = get_real(f"{b}_x")
+        b_y = get_real(f"{b}_y")
 
         solver.add(a_x == b_x + x)
         solver.add(a_y == b_y + y)
@@ -57,12 +57,12 @@ for line in sys.stdin:
         a = match.group(2)
         b = match.group(3)
 
-        k_x = get_or_const(f"{k}_x")
-        k_y = get_or_const(f"{k}_y")
-        a_x = get_or_const(f"{a}_x")
-        a_y = get_or_const(f"{a}_y")
-        b_x = get_or_const(f"{b}_x")
-        b_y = get_or_const(f"{b}_y")
+        k_x = get_real(f"{k}_x")
+        k_y = get_real(f"{k}_y")
+        a_x = get_real(f"{a}_x")
+        a_y = get_real(f"{a}_y")
+        b_x = get_real(f"{b}_x")
+        b_y = get_real(f"{b}_y")
 
         solver.add(k_x == (a_x + b_x) / 2)
         solver.add(k_y == (a_y + b_y) / 2)
@@ -72,6 +72,6 @@ for line in sys.stdin:
 if solver.check() == z3.sat:
     m = solver.model()
 
-    print((m[get_or_const("SHOVEL_x")], m[get_or_const("SHOVEL_y")]))
+    print((m[get_real("SHOVEL_x")], m[get_real("SHOVEL_y")]))
 
-    print((m[get_or_const("X_x")], m[get_or_const("X_y")]))
+    print((m[get_real("X_x")], m[get_real("X_y")]))
