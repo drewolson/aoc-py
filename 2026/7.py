@@ -12,7 +12,7 @@ def get_or_const(key):
     if key in consts:
         return consts[key]
     else:
-        p = z3.Int(key)
+        p = z3.Real(key)
         consts[key] = p
         return p
 
